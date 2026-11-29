@@ -10,88 +10,87 @@
         <link rel="stylesheet" href="style.css" type="text/css">
     </head>
     <body>
-                    <!-- Navigation bar content -->
-            <nav class="navbar" id="nav">
-                <a href="#home" class="active">
-                    <img src="" alt="">
-                    <span>about</span>
-                </a>
-                <a href="#about">
-                    <img src="" alt="">
-                    <span>about</span>
-                </a>
-                <a href="#achievements">
-                    <img src="" alt="">
-                    <span>achievements</span>
-                </a>
-                <a href="#projects">
-                    <img src="" alt="">
-                    <span>projects</span>
-                </a>
-                <a href="#contact">
-                    <img src="" alt="">
-                    <span>contact</span>
-                </a>
-            </nav>
+        <!-- Navigation bar content -->
+        <div id="nav">
+            <a href="#home" class="active">
+                <img src="" alt="">
+                <span>about</span>
+            </a>
+            <a href="#about">
+                <img src="" alt="">
+                <span>about</span>
+            </a>
+            <a href="#achievements">
+                <img src="" alt="">
+                <span>achievements</span>
+            </a>
+            <a href="#projects">
+                <img src="" alt="">
+                <span>projects</span>
+            </a>
+            <a href="#contact">
+                <img src="" alt="">
+                <span>contact</span>
+            </a>
+        </div>
 
+        <!-- Hero section -->
+        <div id="main">
+            <section id="home">
+                <div class="hero">
+                    <!-- hero pic -->
+                    <div class="pic hero-pic" id="my-pic">HI Pic</div>
+                    <div>
+                        <small class="small-text">hey there, i’m</small>
+                        <h1>Shaurya Pandey</h1>
+                        <div class="aka">AI enthusiast · builder · hopper · chasing equations and chaos</div>
 
-            <!-- Hero section -->
-            <section class="hero">
-                <!-- hero pic -->
-                <div class="pic-h"></div>
-                <div>
-                    <small>hey there, i’m</small>
-                    <h1>Shaurya Pandey</h1>
-                    <div class="aka">AI enthusiast · builder · hopper · chasing equations and chaos</div>
-                </div>
+                        <!-- tagline -->
+                        <p class="tag">
+                            Student developer who loves <span id="word">Software</span>.
+                        </p>
 
-                <!-- tagline -->
-                <p class="tag">
-                    Student developer who loves <span>Software</span>
-                </p>
+                        <!-- social links -->
+                        <p class="socials">
+                            <a href="https://github.com/Shaurya-ey" target="_blank">
+                                <img src="" alt="Github">
+                            </a>
+                            <a href="https://instagram.com/shaurya._.heree" target="_blank">
+                                <img src="" alt="instagram">
+                            </a>
+                            <a href="" target="_blank">
+                                <img src="" alt="Linkedin">
+                            </a>
+                            <a href="" target="_blank">
+                                <img src="" alt="X">
+                            </a>
+                            <a href="mailto:shauryaey246@gmail.com">
+                                <img src="" alt="Email">
+                            </a>
+                        </p>
 
-                <!-- social links -->
-                <p class="socials">
-                    <a href="https://github.com/Shaurya-ey" target="_blank">
-                        <img src="" alt="Github">
-                    </a>
-                    <a href="https://instagram.com/shaurya._.heree" target="_blank">
-                        <img src="" alt="instagram">
-                    </a>
-                    <a href="" target="_blank">
-                        <img src="" alt="Linkedin">
-                    </a>
-                    <a href="" target="_blank">
-                        <img src="" alt="X">
-                    </a>
-                    <a href="mailto:shauryaey246@gmail.com">
-                        <img src="" alt="Email">
-                    </a>
-                </p>
-
-                <!-- stat cards -->
-                <div class="stats">
-                    <div class="stat">
-                        <b><span class="tick">0</span>+</b>
-                        <span>projects</span>
+                        <!-- stat cards -->
+                        <div class="stats">
+                            <div class="stat">
+                                <b><span class="tick">0</span>+</b>
+                                <span>projects</span>
+                            </div>
+                            <div class="stat">
+                                <b><span class=tick>0</span></b>
+                                <span>hackathons</span>
+                            </div>
+                            <!-- For published papers later...
+                            <div class="stat">
+                                <b><span class="tick">0</span></b>
+                                <span>published papers</span>
+                            </div>
+                            -->
+                        </div>
                     </div>
                 </div>
-                <div class="stat">
-                    <b><span class=tick>0</span></b>
-                    <span>hackathons</span>
-                </div>
-                <!-- For published papers later...
-                 <div class="stat">
-                    <b><span class="tick">0</span></b>
-                    <span>published papers</span>
-                 </div>
-                 -->
             </section>
 
-
-
-            <hr class="divider">
-
+            <hr>
 
             <!-- about section  -->
             <section id="about">
@@ -112,35 +111,60 @@
                 </div>
             </section>
 
+            <hr>
 
-
-            <hr class="divider">
-
-
+            <!-- achievements section  -->
             <section id="ach">
                 <h2>achievements</h2>
 
                 <div class="timeline">
 
-                    <!-- ach 1 -->
-                     <div class="ach">
-                        <div class="border1"></div>
-                        <div class="pics">
-                            <div class="p1">...</div>
-                            <div class="p2">...</div>
+                    <!-- ach 1, text-l, pic-r -->
+                    <div class="ach">
+                        <div class="dot border1"></div>
+                        <div class="text l-text">
+                            <small class="a">Hackathon</small>
+                            <h3>Medtwin ai pro</h3>
+                            <p>built the fast api and supabase backend.</p>
                         </div>
-                        <div class="desc">
-                            <small class="border1">Hackathon</small>
-                            <h3>NASA</h3>
+                        <div class="pics">
+                            <div class="pic photo p1">...</div>
+                            <div class="pic photo p2">...</div>
+                        </div>
+                    </div>
+
+                    <!-- ach 2, text-r, pic-l -->
+                    <div class="ach">
+                        <div class="dot border2"></div>
+                        <div class="text">
+                            <small class="b">Hackathon</small>
+                            <h3>nasa space apps</h3>
                             <p>worked</p>
                         </div>
-                     </div>
+                        <div class="pics">
+                            <div class="pic photo p1">...</div>
+                            <div class="pic photo p2">...</div>
+                        </div>
+                    </div>
 
-                     <!-- ach 2 -->
-                      <div class="border 2"></div>
-                      <div></div>
+                    <!-- ach 3, text-l, pic-r -->
+                    <div clas="ach">
+                        <div class="dot border3"></div>
+                        <div class="text l-text">
+                            <small class="c">Personal project</small>
+                            <h3>minsweeper</h3>
+                            <p>wrote a python moinesweeper</p>
+                        </div>
+                        <div class="pics">
+                            <div class="pic photo p1">...</div>
+                            <div class="pic photo p2">...</div>
+                        </div>
+                    </div>
+
                 </div>
             </section>
+
+            <hr>
 
             <!-- projects section -->
             <section id="projects">
@@ -163,14 +187,14 @@
             <hr>
 
             <!-- contact -->
-             <section id="contact">
+            <section id="contact">
                 <h2>contact</h2>
                 <a class="contact-link" href="https://github.com/Shaurya-ey" target="_blank">Github</a>
                 <a class="contact-link" href="https://instagram.com/shaurya._.heree" target="_blank">Instagram</a>
                 <a class="contact-link" href="" target="_blank">LinkedIn</a>
                 <a class="contact-link" href="" target="_blank">X</a>
                 <a class="contact-link" href="mailto:shauryaey246@gmail.com">Email</a>
-             </section>
-    
+            </section>
+        </div>
     </body>
 </html>
