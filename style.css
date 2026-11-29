@@ -60,6 +60,7 @@ hr{
     color: grey;
 }
 
+/* photo time! */
 .pic{
     display: flex;
     align-items: center;
@@ -74,18 +75,76 @@ hr{
 
 
 /* hero section */
+#home{
+    display: flex;
+    align-items: center;
+}
 .hero{
     display:flex;
-    position:relative;
-    height:100vh;
-    justify-content:center;
     align-items: center;
-    background-color: #000;
+}
+.hero-photo{
+    flex-shrink: 0;
+    width: 380px;
+    height: 380px;
+    margin-right: 56px;
+    border-radius: 28px;
+    background-color: rgb(25, 25, 25);
+}
+.hero p{
+    margin: 0;
+}
+.hero small{
+    font-size: 22px;
+}
+.hero h1{
+    margin: 0;
+    font-size: 72px;
+    line-height: 1;
+}
+.tagline{
+    margin: 22px 0 !important;
+    font-size: 24px;
+}
+#word{
+    display: inline-block;
+    font-weight: bold;
+    color: rgb(82, 129, 240);
+    transition: opacity 0.3s;
+}
+
+.socials{
+    display: flex;
+    margin-right: 34px;
+}
+.socials a{
+    margin-right: 18px;
+    color: grey;
+}
+.socials a:hover{
     color: white;
 }
-.hero-name{
-    color: aquamarine;
+.socials img{
+    display: block;
+    width: 25px;
+    height: 25px;
 }
+
+.stats{
+    display: flex;
+}
+.stat{
+    margin-right: 45px;
+}
+.stat b{
+    font-size: 45px;
+}
+.stat p{
+    font-size: 15px;
+    color: grey;
+}
+
+/* navbar */
 .navbar{
     position:absolute;
     top:50%;
