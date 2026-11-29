@@ -36,6 +36,43 @@ h2{
     color: white;
 }
 
+/* hr's */
+hr{
+    width: 90%;
+    max-width: 940px;
+    margin: 0 auto;
+    border: none;
+    border-top: 1px solid #212121;
+}
+
+/* color-styling */
+.a{
+    color: #ffb454;
+}
+.b{
+    color:  rgb(82, 129, 240);
+}
+.c{
+    color:aquamarine;
+}
+.small-text{
+    font-size: 15px;
+    color: grey;
+}
+
+.pic{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 12px;
+    cursor: pointer;
+    background-size: cover;
+    background-position: center;
+    color: grey; 
+}
+
+
 /* hero section */
 .hero{
     display:flex;
