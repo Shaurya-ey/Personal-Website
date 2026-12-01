@@ -215,7 +215,7 @@ hr{
     transition: transform 0.3s;
 }
 .about-pic:hover{
-    transform: rotate(0deg) scale(-50%, -50%);
+    transform: rotate(0deg) scale(1.05) !important;
 }
 .about-card{
     position:absolute;
@@ -234,6 +234,15 @@ hr{
 .about-card p{
     margin: 0 0 15px 0;
     font-size: 15px;
+}
+.about-card ul{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: grey;
+}
+.about-card li{
+    margin-bottom: 6px;
 }
 
 /* achievements section */
