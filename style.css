@@ -227,3 +227,105 @@ hr{
     margin: 0 0 15px 0;
     font-size: 15px;
 }
+
+/* achievements section */
+.timeline{
+    position: relative;
+}
+/* middle line */
+.timeline:before{
+    content: "";
+    position: absolute;
+    left: 50%;
+    top:0;
+    bottom:1px;
+    width:1px;
+    background-color:#212121;
+}
+.ach{
+    display: flex;
+    position: relative;
+    align-items: center;
+    min-height: 300px;
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.8s, transform 0.8s;
+}
+.ach .text{
+    width: 50%;
+    padding: 0 30px;
+}
+.ach .l-text{
+    text-align: right;
+}
+.ach .text h3{
+    margin: 4px 0 8px 0;
+    font-size: 24px;
+}
+.ach .text p{
+    margin: 0;
+    color: grey;
+}
+.ach .dot{
+    position:abosolute;
+    left: 50%;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border-radius: 50%;
+    background-color: black;
+    z-index: 2;
+}
+.border1{
+    border: 2px solid #ffb454;
+}
+.border2{
+    border: 2px solid rgb(82, 129, 240);
+}
+.border3{
+    border: 2px solid aquamarine;
+}
+.photo{
+    position: absolute;
+    width: 240px;
+    height: 180px;
+    border: 6px solid white;
+    color: grey;
+    background-color: white;
+    box-shadow: 0 8px 20px black;
+    transition: transform 0.3s;
+}
+.p1{
+    left: 30px;
+    top: 10px;
+    transform: rotate(-10deg);
+}
+.p2{
+    left: 150px;
+    top: 90px;
+    transform: rotate(10deg);
+}
+/* for small screens */
+@media (max-width: 800px){
+    #nav{
+        flex-direction: row;
+        top: auto;
+        width: 100%;
+        height: 56px;
+        padding-left: 0;
+        justify-content: space-around;
+        align-items: center;
+        border-right: none;
+        border-top: 1px solid #212121;
+    }
+    #nav a{
+        margin-bottom: 0;
+    }
+    #nav span{
+        display:none;
+    }
+    #nav img{
+        margin-right:0;
+    }
+}
