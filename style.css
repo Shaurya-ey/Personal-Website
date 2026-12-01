@@ -83,7 +83,7 @@ hr{
     display:flex;
     align-items: center;
 }
-.hero-photo{
+.hero-pic{
     flex-shrink: 0;
     width: 380px;
     height: 380px;
@@ -102,7 +102,7 @@ hr{
     font-size: 72px;
     line-height: 1;
 }
-.tagline{
+.tag{
     margin: 22px 0 !important;
     font-size: 24px;
 }
@@ -162,8 +162,9 @@ hr{
 }
 #nav a{
     display:flex;
+    align-items: center;
     text-decoration:none;
-    font-size: 25px;
+    font-size: 21px;
     font-weight: bold;
     margin-bottom: 26px;
     color: grey;
@@ -174,13 +175,20 @@ hr{
 #nav a.active{
     color: white;
 }
-#nav a.active span{
-    border-bottom: 3px solid rgb(82, 129, 240);
-}
 #nav img{
     width: 20px;
     height: 20px;
     margin-right: 12px;
+}
+#nav span{
+    padding-bottom: 2px;
+    border-bottom: 3px solid transparent
+}
+#nav a.active{
+    color: white;
+}
+#nav a.active span{
+    border-bottom: 3px solid rgb(82, 129, 240);
 }
 
 /* about section */
