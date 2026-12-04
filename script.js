@@ -6,6 +6,34 @@ var words = [
     { text:"maths", color: "#ff7a90" },
     { text:"running", color:"rgb(82, 129, 240)" }
 ]
+var githubLink = "https://github.com/Shaurya-ey";
+
+// photo for about section
+var heroPhoto = ""
+var aboutPhotos = [];
+var achievementPhotos = [];
+
+var hardwareProjects = [
+    { title: "Hardware Project 1:", desc: "write", skills:"skill", hue:35, link:""},
+    { title: "hardware Project 2:", desc: "write", skills:"skill", hue:200, link:"" },
+]
+var softwareProjects = [
+    { title: "Software Project 1:", desc: "write", skills:"skill", hue:35, link:""},
+    { title: "Software Project 2:", desc: "write", skills:"skill", hue:200, link:"" },
+]
+
+// github logo
+var githubIcon = '<img src="" alt="Github">';
+
+// preview picture
+
+//photo inside the box
+function setPic(box, url){
+    box.innerHTML = "";
+    box.style.backgroundImage = "url('" + url + "')";
+}
+
+
 // words flipping in hero section
 var wordSpan  = document.getElementById("word");
 var wordNumber = 0;
@@ -42,8 +70,6 @@ function startTick(el){
 }
 
 // photos/collage in about section
-var aboutPhotos = []
-
 function random(min, max){
     return min + Math.random() * (max - min);
 }
@@ -160,4 +186,132 @@ function showin(deck){
     if (link == ""){
         link  = githubLink;
     }
+
+    deck.infoEl.innerHTML = 
+        '<small style="color:' + deck.color + '">' + deck.name + ' . ' + (number + 1) + '/' +deck.projects.length + '</small>' +
+        '<h3>' + project.title + '</h3>' +
+        '<p>' + project.desc + '</p>' +
+        '<span style="color:' + deck.color + '">' + project.skills + '</span>' +
+        '<div class="buttons">' +
+            '<a href="' + link + '" target="_blank" class="button">' + githubicon + '</a>' +
+            '<button>next card</button>' +
+        '</div>';
+    // the next card button
+    deck.infoEl.getElementByIdTagName("button")[0].onclick = function () {
+        nextCard(deck);
+    };
 }
+
+// back at the deck
+function nextCard(deck) {
+    if (deck.busy == true) {
+        return;
+    }
+    deck.busy = true;
+    var frontCard = deck.cards[deck.order[0]];
+
+    //moving card front
+    frontCard.style.transform = "translate(" + (130 * deck.direction) + "%, -20px) rotate(" + (18 * deck.direction) + "deg)";
+    frontCard.style.opacity = 0;
+    deck.infoEl.style.opacity = 0;
+
+    //after animation, change order
+    setTimeout(function () {
+        var first = deck.order.shift();
+        deck.order.push(first);
+
+        //move card back to animation
+        frontCard.style.trasition = "none";
+        arrangeCards(deck);
+        frontCard.offsetWidth;
+        frontCard.style.transition = "";
+
+        showInfo(deck);
+        deck.infoEl.style.opacity = 1;
+        deck.busy = false;
+
+    }, 600);
+}
+
+// set both deck
+for (var d = 0; d < decks.length; d++){
+    var deck = decks[d];
+    deck.deckEl = document .getElementById(deck.deckId);
+    deck.infoEl = document.getElementById(deck.infoId);
+    deck.card = [];
+    deck.order = [];
+    deck.paused = false;
+    deck.busy = false;
+
+    for (var n = 0; n < deck.projects.length; n++){
+        makeCard(deck, n);
+        deck.order.push(n);
+    }
+    arrangeCards(deck);
+    showInfo(deck);
+}
+
+//pused when hovered
+function addPause(deck){
+    deck.deckEl.onmouseenter = function() { deck.paused = true; };
+    deck.deckEl.onmouseleave = function() { deck.paused = false; };
+    deck.deckEl.onmouseenter = function() { deck.paused = true; };
+    deck.deckEl.onmouseleave = function() { deck.paused = false; };
+}
+addPause(decks[0]);
+addPause(decks[1]);
+
+// swipe auto
+setInterval(function (){
+    if (decks[0].paused == false){
+        nextCard(decks[0]);
+    }
+}, 3600);
+
+//timelag?
+
+setTimeout(function () {
+    setInterval(function(){
+        if (decks[1].paused == false){
+            nextCard(decks[1]);
+        }
+    }, 3600);
+}, 1800);
+
+// scrolling action
+function checkScroll(){
+    var middle = window.innerHeight / 2;
+
+    // find which section is in the middle of the screen
+    var section = document.getElementByIdTagName("section");
+    var current = "home";
+    for (var i = 0; i < section.length; i++){
+        var box = sections[i].getBoundingClientRect();
+        if (box.top < middle && box.bottom > middle){
+            current = sections[i].id;
+        }
+    }
+
+    // highlight link on navbar
+    var links = document.getElementById("nav").getElementByTagName("a");
+    for (var j=0; j<links.length; j++){
+        if (links[j],getAttribute("href") == "#" + current){
+            links[j].className = "active";
+        } else{
+            links[j].className = "";
+        }
+    }
+
+    // start the number tickers
+    var tickers = document.getElementsByClassName("tick");
+    for (var t=0; t<tickers.length;t++){
+        if (tick[t].getAttribute("data-started") != "yes"){
+            if (tick[t].getBoundingClientRect().top < window.innerHeight){
+                tick[t].setAttribute("data-started", "yes");
+                startTick(tickers[t]);
+            }
+        }
+    }
+}
+window.onscroll = checkScroll;
+checkScroll();
