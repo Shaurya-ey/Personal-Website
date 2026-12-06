@@ -223,10 +223,12 @@ hr{
     position: absolute;
     border-radius:15px;
     box-shadow:0 8px 20px black;
-    transition: transform 0.3s;
+    transition: transform 0.3s, box-shadow 0.3s;
 }
 .about-pic:hover{
-    transform: rotate(0deg) scale(1.05) !important;
+    z-index: 55 !important;
+    box-shadow: 0 16px 40px black;
+    transform: translate(-50%, -50%) rotate(0deg) scale(1.15) !important;
 }
 .about-card{
     position:absolute;
@@ -388,7 +390,15 @@ hr{
     justify-content: center;
     font-size: 44px;
     font-weight: bold;
+    overflow: hidden;
+    background: black;
     color: white;
+}
+.card .art img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 .card .meta{
     padding: 12px 18px 14px 18px;

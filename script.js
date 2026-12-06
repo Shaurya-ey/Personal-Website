@@ -3,27 +3,50 @@ var words = [
     { text: "software", color: "rgb(82, 129, 240)"},
     { text: "hardware", color: "#ffb454" },
     { text:"physics", color: "aquamarine" },
-    { text:"maths", color: "#ff7a90" },
-    { text:"running", color:"rgb(82, 129, 240)" }
+    { text:"athleticism", color: "#ff7a90" },
 ]
 var githubLink = "https://github.com/Shaurya-ey";
 
 // photo for about section
 var heroPhoto = "icons/h_p.jpeg"
-var aboutPhotos = [];
-var achievementPhotos = [];
+var aboutPhotos = [
+    "icons/s.jpeg",
+    "icons/b.jpeg",
+    "icons/n_c.jpeg",
+    "icons/rn1.jpeg",
+    "icons/cat.jpeg",
+    "icons/n_id.jpeg",
+    "icons/lib.jpeg",
+    "icons/rn2.jpeg",
+    "icons/n_me.jpeg",
+    "icons/t.jpeg",
+    "icons/sih.jpeg",
+    "icons/c.jpeg",
+];
+var achievementPhotos = [
+    "icons/gsa.jpg",
+    "icons/gsa_icon.jpg",
+    "icons/nasa_team.jpg",
+    "icons/nasa_g.jpg",
+    "icons/sih_team.jpg",
+    "icons/sih.jpeg",
+    
+];
 
 var hardwareProjects = [
-    { title: "Hardware Project 1:", desc: "write", skills:"skill", hue:35, link:""},
-    { title: "hardware Project 2:", desc: "write", skills:"skill", hue:200, link:"" },
+    { title: "SANJAYA-LINK:", desc: "A custom-built 1W LoRa telemetry system, engineered from the ground up around the RP2040 and SX1262. Designed as a customizable wireless platform for UAV and RC applications, with custom PCB, firmware, and hardware integration.", skills:"RF Engineering · PCB Design", link:"https://github.com/Shaurya-ey/SANJAYA-LINK", photo:"project/cad.PNG" },
+    { title: "MacroPad", desc: "A custom 3×4 programmable input device built around the XIAO RP2040, featuring mechanical switches, a rotary encoder, and three dedicated workflow modes. Designed from schematic to PCB, firmware, and enclosure.", skills:"	Embedded Systems · PCB Design", link:"https://github.com/Shaurya-ey/Macro_Pad_New", photo:"project/Macropad Assembly - 1.PNG" },
+    { title: "Smart-WebCam", desc: "A custom Raspberry Pi-powered webcam built instead of buying one. Integrates camera capture, I²S audio input, and Wi-Fi connectivity into a compact desktop system, bringing hardware and software together in one build.", skills:"Hardware Integration", link:"https://github.com/Shaurya-ey/Smart-WebCam", photo:"project/Full case asse..PNG" },
 ]
+
 var softwareProjects = [
-    { title: "Software Project 1:", desc: "write", skills:"skill", hue:35, link:""},
-    { title: "Software Project 2:", desc: "write", skills:"skill", hue:200, link:"" },
+    { title: "Flight Analyst", desc: "Turns rocket and drone flight logs into actionable telemetry insights, with performance metrics and flight summaries directly inside VS Code.", skills:"TypeScript · Data Analysis", link:"https://github.com/Shaurya-ey/Flight-Analyst", photo:"project/flight.png"},
+    { title: "MedTwin AI", desc: "An AI-powered healthcare platform that goes beyond medication reminders, using digital twin simulations to anticipate missed doses, refill gaps, and care needs.", skills:"Full-Stack Development · AI Integration", link:"https://github.com/Shaurya-ey/Medtwin_AI", photo:"project/medtwin.png" },
+    { title: "Pixel-Run", desc: "Game Development · Interactive Systems", skills:"GDScript", link:"https://github.com/Shaurya-ey/Pixel-Run", photo:"project/pixel-run.png" },
 ]
 
 // github logo
-var githubIcon = '<img src="" alt="Github">';
+var githubIcon = '<img src="https://api.iconify.design/fa6-brands/github.svg?color=white" alt="Github">';
 
 // preview picture
 
@@ -147,8 +170,13 @@ function makeCard(deck, number) {
     var project = deck.projects[number];
     var card = document.createElement("div");
     card.className = "card";
+
+    var artContent = project.photo
+        ? '<img src="' + project.photo + '" alt="' + project.title + '" style=width:100%;height:100%;object-fit:cover;display:block;">'
+        : deck.name;
+    
     card.innerHTML = 
-        '<div class="art" style="background: linear-gradient(135deg, hsl(' + project.hue + ', 65%, 38%), hsl(' + (project.hue + 50) + ', 65%, 22%))">' + deck.name + '</div>' +
+        '<div class="art">' + artContent + '</div>' + 
         '<div class="meta"><b>' + project.title + '</b><span>' + project.skills + '</span></div>';
 
     // click to open github link
