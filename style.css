@@ -67,7 +67,6 @@ hr{
     justify-content: center;
     text-align: center;
     font-size: 12px;
-    cursor: pointer;
     background-size: cover;
     background-position: center;
     color: grey; 
@@ -120,7 +119,7 @@ hr{
 
 .socials{
     display: flex;
-    margin-right: 34px;
+    margin-bottom: 34px;
 }
 .socials a{
     margin-right: 18px;
@@ -221,7 +220,6 @@ hr{
 }
 .about-card{
     position:absolute;
-    border: 1px solid grey;
     border-radius:15px;
     top:50%;
     left:50%;
@@ -315,6 +313,11 @@ hr{
     border: 2px solid aquamarine;
 }
 .pics{
+    position: relative;
+    width: 50%;
+    height: 260px;
+}
+.photo{
     position: absolute;
     width: 240px;
     height: 180px;
@@ -479,7 +482,7 @@ hr{
     }
     #main{
         margin-left: 0;
-        padding: 70px;
+        padding-bottom: 70px;
     }
     section{
         padding: 60px 20px;

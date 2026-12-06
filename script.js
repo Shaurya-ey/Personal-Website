@@ -32,6 +32,15 @@ function setPic(box, url){
     box.innerHTML = "";
     box.style.backgroundImage = "url('" + url + "')";
 }
+if(heroPhoto != ""){
+        setPic(document.getElementById("my-pic"), heroPhoto);
+    }
+    var achPics = document.getElementsByClassName("photo");
+    for(var p=0; p<achPics.length; p++){
+        if(achievementPhotos[p]){
+            setPic(achPics[p], achievementPhotos[p]);
+        }
+    }
 
 
 // words flipping in hero section
@@ -59,7 +68,7 @@ function startTick(el){
     var target = Number(el.getAttribute("data-to"));
     var current = 0;
     var timer = setInterval(function (){
-        current  =current + (target - current)*0.88;
+        current  =current + (target - current)*0.08;
         el.innerHTML = Math.round(current);
 
         if (Math.abs(target - current) < 0.05){
@@ -108,7 +117,6 @@ for (var r = 0; r < rows; r++) {
             setPic(pic, aboutPhotos[photoNumber]);
         }
 
-        addPicker(pic);
         clg.appendChild(pic);
         photoNumber = photoNumber + 1;
     }
@@ -119,21 +127,23 @@ var decks = [
     {
         name: "Hardware", 
         color: "#ffb454",
-        deckId: "i-hardware",
+        deckId: "d-hardware",
+        infoId: "i-hardware",
         direction: -1,
         projects: hardwareProjects
     },
     {
         name: "Software",
         color: "rgb(82, 129, 240)",
-        deckId: "i-software",
+        deckId: "d-software",
+        infoId: "i-software",
         direction: 1,
         projects: softwareProjects
     }
 ];
 
 // make one card and put it in the deck
-function makeCard(deck, project) {
+function makeCard(deck, number) {
     var project = deck.projects[number];
     var card = document.createElement("div");
     card.className = "card";
@@ -142,7 +152,7 @@ function makeCard(deck, project) {
         '<div class="meta"><b>' + project.title + '</b><span>' + project.skills + '</span></div>';
 
     // click to open github link
-    card.oneclick = function (){
+    card.onclick = function (){
         if (deck.cards[deck.order[0]] == card){
             var link = project.link;
             if (link == ""){
@@ -156,7 +166,7 @@ function makeCard(deck, project) {
         deck.cards.push(card);
 }
 //puts cards in right place
-function arrangeCards (){
+function arrangeCards (deck){
     for (var pos = 0; pos < deck.order.length; pos++){
         var card = deck.cards[deck.order[pos]];
 
@@ -179,9 +189,9 @@ function arrangeCards (){
 }
 
 // write text next to card
-function showin(deck){
+function showInfo(deck){
     var number = deck.order[0];
-    var project = deck.order[0];
+    var project = deck.projects[number];
     var link = project.link;
     if (link == ""){
         link  = githubLink;
@@ -193,11 +203,11 @@ function showin(deck){
         '<p>' + project.desc + '</p>' +
         '<span style="color:' + deck.color + '">' + project.skills + '</span>' +
         '<div class="buttons">' +
-            '<a href="' + link + '" target="_blank" class="button">' + githubicon + '</a>' +
+            '<a href="' + link + '" target="_blank" class="button">' + githubIcon + '</a>' +
             '<button>next card</button>' +
         '</div>';
     // the next card button
-    deck.infoEl.getElementByIdTagName("button")[0].onclick = function () {
+    deck.infoEl.getElementsByTagName("button")[0].onclick = function () {
         nextCard(deck);
     };
 }
@@ -221,7 +231,7 @@ function nextCard(deck) {
         deck.order.push(first);
 
         //move card back to animation
-        frontCard.style.trasition = "none";
+        frontCard.style.transition = "none";
         arrangeCards(deck);
         frontCard.offsetWidth;
         frontCard.style.transition = "";
@@ -236,9 +246,9 @@ function nextCard(deck) {
 // set both deck
 for (var d = 0; d < decks.length; d++){
     var deck = decks[d];
-    deck.deckEl = document .getElementById(deck.deckId);
+    deck.deckEl = document.getElementById(deck.deckId);
     deck.infoEl = document.getElementById(deck.infoId);
-    deck.card = [];
+    deck.cards = [];
     deck.order = [];
     deck.paused = false;
     deck.busy = false;
@@ -283,19 +293,26 @@ function checkScroll(){
     var middle = window.innerHeight / 2;
 
     // find which section is in the middle of the screen
-    var section = document.getElementByIdTagName("section");
+    var sections = document.getElementsByTagName("section");
     var current = "home";
-    for (var i = 0; i < section.length; i++){
+    for (var i = 0; i < sections.length; i++){
         var box = sections[i].getBoundingClientRect();
         if (box.top < middle && box.bottom > middle){
             current = sections[i].id;
         }
     }
 
+    var achs = document.getElementsByClassName("ach");
+    for(var k=0; k<achs.length; k++){
+        if(achs[k].getBoundingClientRect().top<window.innerHeight-80){
+            achs[k].classList.add("show");
+        }
+    }
+
     // highlight link on navbar
-    var links = document.getElementById("nav").getElementByTagName("a");
+    var links = document.getElementById("nav").getElementsByTagName("a");
     for (var j=0; j<links.length; j++){
-        if (links[j],getAttribute("href") == "#" + current){
+        if (links[j].getAttribute("href") == "#" + current){
             links[j].className = "active";
         } else{
             links[j].className = "";
@@ -305,9 +322,9 @@ function checkScroll(){
     // start the number tickers
     var tickers = document.getElementsByClassName("tick");
     for (var t=0; t<tickers.length;t++){
-        if (tick[t].getAttribute("data-started") != "yes"){
-            if (tick[t].getBoundingClientRect().top < window.innerHeight){
-                tick[t].setAttribute("data-started", "yes");
+        if (tickers[t].getAttribute("data-started") != "yes"){
+            if (tickers[t].getBoundingClientRect().top < window.innerHeight){
+                tickers[t].setAttribute("data-started", "yes");
                 startTick(tickers[t]);
             }
         }
