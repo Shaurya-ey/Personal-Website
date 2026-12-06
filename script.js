@@ -9,7 +9,7 @@ var words = [
 var githubLink = "https://github.com/Shaurya-ey";
 
 // photo for about section
-var heroPhoto = ""
+var heroPhoto = "icons/h_p.jpeg"
 var aboutPhotos = [];
 var achievementPhotos = [];
 
