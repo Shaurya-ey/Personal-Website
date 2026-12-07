@@ -27,7 +27,7 @@ What do you even need huh?
 - A URL: https://shauryaindev.vercel.app/
 
 ## Want to make some changes and make it yours?
-Just download the zip file of this repo from Github, then extract it and open the file with VS Code or any other editor that you use. Go ahead add new animations, sections, new fonts, pictures and etc.
+Just download the zip file of this repo from Github, then extract it and open the file with VS Code or any other editor that you use. Go ahead add new animations, sections, new fonts, pictures and etc. And dont forget to deploy it from your side!
 
 ## AI Disclosure
 I used Claude Code for:
