@@ -24,6 +24,7 @@ Though building this was not smooth as i expected, i have encountered problems w
 What do you even need huh?
 - A veryyy cool web browser 
 - An internet connection (aren't you reading this because of it do you?)
+- A URL: https://shauryaindev.vercel.app/
 
 ## AI Disclosure
 I used Claude Code for:
